@@ -23,7 +23,7 @@ class EventCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildImage(),
+            _buildImage(context),
             Padding(
               padding: const EdgeInsets.all(12),
               child: Column(
@@ -134,7 +134,7 @@ class EventCard extends StatelessWidget {
     );
   }
 
-  Widget _buildImage() {
+  Widget _buildImage(BuildContext context) {
     return AspectRatio(
       aspectRatio: 16 / 9,
       child: Stack(

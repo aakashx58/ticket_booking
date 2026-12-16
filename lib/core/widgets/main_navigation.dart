@@ -31,16 +31,16 @@ class _BottomNavBarState extends State<_BottomNavBar> {
     '/profile',
   ];
 
-  late int _currentIndex;
+  int _currentIndex = 0;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     _currentIndex = _calculateSelectedIndex();
   }
 
   int _calculateSelectedIndex() {
-    final location = GoRouterState.of(widget.child.key?.currentContext ?? widget.child).matchedLocation;
+    final location = GoRouterState.of(context).matchedLocation;
     for (int i = 0; i < _routes.length; i++) {
       if (location.startsWith(_routes[i])) {
         return i;

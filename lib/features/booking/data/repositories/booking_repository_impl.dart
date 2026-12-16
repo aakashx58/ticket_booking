@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/repositories/booking_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
 import '../datasources/booking_remote_data_source.dart';
 import '../models/booking_model.dart';
 

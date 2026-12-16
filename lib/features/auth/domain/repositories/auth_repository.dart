@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import '../../core/errors/failures.dart';
-import 'user.dart';
+import '../../../../core/errors/failures.dart';
+import '../entities/user.dart';
 
 abstract class AuthRepository {
   Future<Either<Failure, AuthTokens>> login(LoginCredentials credentials);

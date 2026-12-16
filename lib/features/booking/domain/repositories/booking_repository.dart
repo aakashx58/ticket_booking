@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import '../../core/errors/failures.dart';
-import 'booking.dart';
+import '../../../../core/errors/failures.dart';
+import '../entities/booking.dart';
 
 abstract class BookingRepository {
   Future<Either<Failure, List<Booking>>> getMyBookings({int page = 1, int limit = 20});

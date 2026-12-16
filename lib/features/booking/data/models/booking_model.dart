@@ -106,3 +106,30 @@ extension BookingConfirmationModelX on BookingConfirmationModel {
     );
   }
 }
+
+extension BookingX on Booking {
+  BookingModel toModel() {
+    return BookingModel(
+      id: id,
+      eventId: eventId,
+      eventTitle: eventTitle,
+      eventImageUrl: eventImageUrl,
+      eventDate: eventDate,
+      venueName: venueName,
+      venueAddress: venueAddress,
+      ticketTypeId: ticketTypeId,
+      ticketTypeName: ticketTypeName,
+      quantity: quantity,
+      unitPrice: unitPrice,
+      totalPrice: totalPrice,
+      fees: fees,
+      taxes: taxes,
+      status: status,
+      confirmationCode: confirmationCode,
+      qrCodeUrl: qrCodeUrl,
+      bookedAt: bookedAt,
+      cancelledAt: cancelledAt,
+      cancellationReason: cancellationReason,
+    );
+  }
+}

@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../../core/errors/failures.dart';
-import '../../core/constants/app_constants.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../models/auth_models.dart';
 import '../models/user_model.dart';
 
@@ -16,6 +16,10 @@ abstract class AuthLocalDataSource {
   Future<UserModel?> getUser();
   Future<void> clearAll();
   Future<bool> isLoggedIn();
+
+  // Mock auth methods
+  Future<void> saveMockAuth({required String accessToken, required String refreshToken, required String userId, required String email, required String name});
+  Future<UserModel?> getMockUser();
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
@@ -96,5 +100,40 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
   Future<bool> isLoggedIn() async {
     return _prefs.getBool(AppConstants.isLoggedInKey) ?? false;
+  }
+
+  @override
+  Future<void> saveMockAuth({
+    required String accessToken,
+    required String refreshToken,
+    required String userId,
+    required String email,
+    required String name,
+  }) async {
+    await _secureStorage.write(key: AppConstants.accessTokenKey, value: accessToken);
+    await _secureStorage.write(key: AppConstants.refreshTokenKey, value: refreshToken);
+    await _prefs.setBool(AppConstants.isLoggedInKey, true);
+    await _prefs.setString(AppConstants.userIdKey, userId);
+    await _prefs.setString(AppConstants.userEmailKey, email);
+    await _prefs.setString(AppConstants.userNameKey, name);
+  }
+
+  @override
+  Future<UserModel?> getMockUser() async {
+    final id = _prefs.getString(AppConstants.userIdKey);
+    final email = _prefs.getString(AppConstants.userEmailKey);
+    final name = _prefs.getString(AppConstants.userNameKey);
+
+    if (id != null && email != null && name != null) {
+      return UserModel(
+        id: id,
+        email: email,
+        name: name,
+        isEmailVerified: true,
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+      );
+    }
+    return null;
   }
 }

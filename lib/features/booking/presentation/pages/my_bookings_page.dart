@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../domain/entities/booking.dart';
 import '../bloc/booking_bloc.dart';
-import '../bloc/booking_event.dart';
-import '../bloc/booking_state.dart';
 
 class MyBookingsPage extends StatefulWidget {
   const MyBookingsPage({super.key});
@@ -219,7 +217,7 @@ class _BookingCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              _buildImage(),
+              _buildImage(context),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -237,7 +235,7 @@ class _BookingCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        _buildStatusChip(),
+                        _buildStatusChip(context),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -307,7 +305,7 @@ class _BookingCard extends StatelessWidget {
     );
   }
 
-  Widget _buildImage() {
+  Widget _buildImage(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
       child: Container(
@@ -325,7 +323,7 @@ class _BookingCard extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusChip() {
+  Widget _buildStatusChip(BuildContext context) {
     Color backgroundColor;
     Color textColor;
     String label;

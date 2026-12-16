@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../entities/profile.dart';
 import '../repositories/profile_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
 
 class GetProfileUseCase {
   final ProfileRepository repository;
@@ -13,10 +13,10 @@ class GetProfileUseCase {
   }
 }
 
-class UpdateProfileUseCase {
+class ProfileUpdateUseCase {
   final ProfileRepository repository;
 
-  UpdateProfileUseCase(this.repository);
+  ProfileUpdateUseCase(this.repository);
 
   Future<Either<Failure, Profile>> call(ProfileUpdateRequest request) {
     return repository.updateProfile(request);

@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/usecases/auth_usecases.dart';
-import 'auth_event.dart';
-import 'auth_state.dart';
+part 'auth_event.dart';
+part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final LoginUseCase _loginUseCase;
@@ -70,10 +70,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(const AuthLoading());
     final credentials = LoginCredentials(email: event.email, password: event.password);
     final result = await _loginUseCase(credentials);
-    result.fold(
-      (failure) => emit(AuthError(message: failure.message)),
+    await result.fold(
+      (failure) async {
+        if (emit.isDone) return;
+        emit(AuthError(message: failure.message));
+      },
       (tokens) async {
         final userResult = await _getCurrentUserUseCase();
+        if (emit.isDone) return;
         userResult.fold(
           (failure) => emit(AuthError(message: failure.message)),
           (user) => emit(AuthAuthenticated(user: user, tokens: tokens)),
@@ -94,10 +98,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       phoneNumber: event.phoneNumber,
     );
     final result = await _registerUseCase(data);
-    result.fold(
-      (failure) => emit(AuthError(message: failure.message)),
+    await result.fold(
+      (failure) async {
+        if (emit.isDone) return;
+        emit(AuthError(message: failure.message));
+      },
       (tokens) async {
         final userResult = await _getCurrentUserUseCase();
+        if (emit.isDone) return;
         userResult.fold(
           (failure) => emit(AuthError(message: failure.message)),
           (user) => emit(AuthAuthenticated(user: user, tokens: tokens)),

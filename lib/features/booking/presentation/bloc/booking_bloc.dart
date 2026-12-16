@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/usecases/booking_usecases.dart';
-import 'booking_event.dart';
-import 'booking_state.dart';
+part 'booking_event.dart';
+part 'booking_state.dart';
 
 class BookingBloc extends Bloc<BookingEvent, BookingState> {
   final GetMyBookingsUseCase _getMyBookingsUseCase;

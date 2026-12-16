@@ -3,13 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../domain/entities/booking.dart';
-import '../../events/domain/entities/event.dart';
+import '../../../events/domain/entities/event.dart';
 import '../bloc/booking_bloc.dart';
-import '../bloc/booking_event.dart';
-import '../bloc/booking_state.dart';
-import '../../events/presentation/bloc/events_bloc.dart';
-import '../../events/presentation/bloc/events_event.dart';
-import '../../events/presentation/bloc/events_state.dart';
+import '../../../events/presentation/bloc/events_bloc.dart';
 
 class BookingPage extends StatefulWidget {
   final String eventId;

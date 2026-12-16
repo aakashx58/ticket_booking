@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/event.dart';
 import '../../domain/usecases/events_usecases.dart';
-import 'events_event.dart';
-import 'events_state.dart';
+part 'events_event.dart';
+part 'events_state.dart';
 
 class EventsBloc extends Bloc<EventsEvent, EventsState> {
   final GetEventsUseCase _getEventsUseCase;

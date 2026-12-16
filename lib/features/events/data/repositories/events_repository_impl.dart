@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../../domain/entities/event.dart';
 import '../../domain/repositories/events_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
 import '../datasources/events_remote_data_source.dart';
 import '../models/event_model.dart';
 

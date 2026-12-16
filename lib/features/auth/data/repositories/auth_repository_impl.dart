@@ -1,7 +1,8 @@
 import 'package:dartz/dartz.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../datasources/auth_remote_data_source.dart';
 import '../datasources/auth_local_data_source.dart';
 import '../models/auth_models.dart';
@@ -15,9 +16,27 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, AuthTokens>> login(LoginCredentials credentials) async {
+    // Mock authentication - bypass API for offline testing
+    if (credentials.email == AppConstants.mockEmail &&
+        credentials.password == AppConstants.mockPassword) {
+      await _localDataSource.saveMockAuth(
+        accessToken: AppConstants.mockAccessToken,
+        refreshToken: AppConstants.mockRefreshToken,
+        userId: AppConstants.mockUserId,
+        email: AppConstants.mockEmail,
+        name: AppConstants.mockUserName,
+      );
+      return Right(AuthTokens(
+        accessToken: AppConstants.mockAccessToken,
+        refreshToken: AppConstants.mockRefreshToken,
+        expiresIn: 3600,
+      ));
+    }
+
+    // Fall through to real API
     final request = LoginRequest(email: credentials.email, password: credentials.password);
     final result = await _remoteDataSource.login(request);
-    
+
     return result.fold(
       (failure) => Left(failure),
       (authResponse) async {
@@ -87,9 +106,16 @@ class AuthRepositoryImpl implements AuthRepository {
     if (!isLoggedIn) {
       return Left(UnauthorizedFailure(message: 'User not logged in'));
     }
-    
+
+    // Return mock user from local storage for offline testing
+    final mockUser = await _localDataSource.getMockUser();
+    if (mockUser != null) {
+      return Right(mockUser.toEntity());
+    }
+
+    // Fall through to real API
     final result = await _remoteDataSource.getCurrentUser();
-    
+
     return result.fold(
       (failure) => Left(failure),
       (userModel) => Right(userModel.toEntity()),
