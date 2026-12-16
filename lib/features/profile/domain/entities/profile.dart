@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../../auth/domain/entities/user.dart';
+import '../../../auth/domain/entities/user.dart';
 
 class Profile extends Equatable {
   final User user;

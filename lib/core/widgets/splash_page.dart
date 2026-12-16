@@ -48,7 +48,15 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthAuthenticated) {
+          context.go('/events');
+        } else if (state is AuthUnauthenticated) {
+          context.go('/login');
+        }
+      },
+      child: Scaffold(
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -125,6 +133,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 }

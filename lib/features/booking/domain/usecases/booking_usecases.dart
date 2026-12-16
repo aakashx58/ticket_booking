@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../entities/booking.dart';
 import '../repositories/booking_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
 
 class GetMyBookingsUseCase {
   final BookingRepository repository;

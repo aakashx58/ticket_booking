@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../../domain/entities/event.dart';
 import '../bloc/events_bloc.dart';
-import '../bloc/events_event.dart';
-import '../bloc/events_state.dart';
 
 class EventDetailPage extends StatefulWidget {
   final String eventId;
@@ -223,7 +222,6 @@ class _EventDetailPageState extends State<EventDetailPage> {
           ),
         ),
       ],
-      bottomNavigationBar: _buildBottomBar(event),
     );
   }
 

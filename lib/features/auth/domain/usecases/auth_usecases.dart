@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../entities/user.dart';
 import '../repositories/auth_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
 
 class LoginUseCase {
   final AuthRepository repository;

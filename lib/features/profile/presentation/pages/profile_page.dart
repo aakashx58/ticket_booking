@@ -3,9 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../domain/entities/profile.dart';
+import '../../../auth/domain/entities/user.dart';
 import '../bloc/profile_bloc.dart';
-import '../bloc/profile_event.dart';
-import '../bloc/profile_state.dart';
 import 'edit_profile_page.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -196,7 +195,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    user.isEmailVerified ? Icons.verified : Icons.verification_required,
+                    user.isEmailVerified ? Icons.verified : Icons.error_outline,
                     size: 14,
                     color: user.isEmailVerified ? Colors.green : Colors.orange,
                   ),

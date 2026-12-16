@@ -132,3 +132,66 @@ extension EventCategoryModelX on EventCategoryModel {
     );
   }
 }
+
+extension EventX on Event {
+  EventModel toModel() {
+    return EventModel(
+      id: id,
+      title: title,
+      description: description,
+      shortDescription: shortDescription,
+      imageUrl: imageUrl,
+      bannerUrl: bannerUrl,
+      startDate: startDate,
+      endDate: endDate,
+      venueName: venueName,
+      venueAddress: venueAddress,
+      venueCity: venueCity,
+      venueCountry: venueCountry,
+      latitude: latitude,
+      longitude: longitude,
+      ticketTypes: ticketTypes.map((e) => e.toModel()).toList(),
+      category: category,
+      tags: tags,
+      isFeatured: isFeatured,
+      isSoldOut: isSoldOut,
+      totalTickets: totalTickets,
+      soldTickets: soldTickets,
+      rating: rating,
+      reviewCount: reviewCount,
+      organizerId: organizerId,
+      organizerName: organizerName,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+    );
+  }
+}
+
+extension TicketTypeX on TicketType {
+  TicketTypeModel toModel() {
+    return TicketTypeModel(
+      id: id,
+      eventId: eventId,
+      name: name,
+      description: description,
+      price: price,
+      quantity: quantity,
+      sold: sold,
+      maxPerOrder: maxPerOrder,
+      salesStart: salesStart,
+      salesEnd: salesEnd,
+      isActive: isActive,
+    );
+  }
+}
+
+extension EventCategoryX on EventCategory {
+  EventCategoryModel toModel() {
+    return EventCategoryModel(
+      id: id,
+      name: name,
+      icon: icon,
+      eventCount: eventCount,
+    );
+  }
+}

@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import '../../core/errors/failures.dart';
-import 'event.dart';
+import '../../../../core/errors/failures.dart';
+import '../entities/event.dart';
 
 abstract class EventsRepository {
   Future<Either<Failure, List<Event>>> getEvents({

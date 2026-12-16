@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../entities/event.dart';
 import '../repositories/events_repository.dart';
-import '../../core/errors/failures.dart';
+import '../../../../core/errors/failures.dart';
 
 class GetEventsUseCase {
   final EventsRepository repository;

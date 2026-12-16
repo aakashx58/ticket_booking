@@ -2,18 +2,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/profile.dart';
 import '../../domain/usecases/profile_usecases.dart';
-import 'profile_event.dart';
-import 'profile_state.dart';
+part 'profile_event.dart';
+part 'profile_state.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final GetProfileUseCase _getProfileUseCase;
-  final UpdateProfileUseCase _updateProfileUseCase;
+  final ProfileUpdateUseCase _updateProfileUseCase;
   final UploadAvatarUseCase _uploadAvatarUseCase;
   final DeleteAccountUseCase _deleteAccountUseCase;
 
   ProfileBloc({
     required GetProfileUseCase getProfileUseCase,
-    required UpdateProfileUseCase updateProfileUseCase,
+    required ProfileUpdateUseCase updateProfileUseCase,
     required UploadAvatarUseCase uploadAvatarUseCase,
     required DeleteAccountUseCase deleteAccountUseCase,
   })  : _getProfileUseCase = getProfileUseCase,
